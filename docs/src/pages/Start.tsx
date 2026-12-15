@@ -5,10 +5,6 @@ import { CodeBlock, useCopy } from '../kit/CodeBlock'
 import { useFramework } from '../kit/framework'
 import { RichText } from '../kit/RichText'
 
-const INSTALL_REACT = 'npm install @m3-expressive/react'
-const INSTALL_VUE = 'npm install @m3-expressive/vue @m3-expressive/styles'
-const INSTALL_HTML = 'npm install @m3-expressive/styles'
-
 const SKILL_INSTALL = `# Install the m3-expressive skill via Skills CLI
 npx skills add ShinChven/m3-expressive --skill m3-expressive
 
@@ -43,24 +39,22 @@ const COPY_SOURCE_TSCONFIG = `{
   "compilerOptions": {
     "baseUrl": ".",
     "paths": {
-      "@m3-expressive/react": ["./src/m3/index.ts"],
-      "@m3-expressive/react/styles.css": ["./src/m3/styles/index.css"],
-      "@m3-expressive/react/fonts.css": ["./src/m3/styles/fonts.css"],
-      "@/m3": ["./src/m3/index.ts"]
+      "@/m3": ["./src/m3/index.ts"],
+      "@/m3/*": ["./src/m3/*"]
     }
   }
 }`
 
 export const AGENT_BOOTSTRAP_PROMPT = `Use the m3-expressive skill from https://github.com/ShinChven/m3-expressive (.agents/skills/m3-expressive/SKILL.md) to configure Material 3 Expressive in this project by copying the component source code:
-1. Clone https://github.com/ShinChven/m3-expressive (if not already present), copy .agents/skills/m3-expressive into ./.agents/skills/m3-expressive, and run \`node .agents/skills/m3-expressive/scripts/copy-m3.mjs --target ./src/m3\` to vendor the component source and CSS tokens.
+1. Clone https://github.com/ShinChven/m3-expressive (if not already present), copy .agents/skills/m3-expressive into ./.agents/skills/m3-expressive, and run \`node .agents/skills/m3-expressive/scripts/copy-m3.mjs --target ./src/m3\` to copy the component source and CSS tokens into ./src/m3.
 2. Install the required runtime packages (@material/material-color-utilities, @fontsource-variable/roboto-flex, material-symbols, and @tanstack/react-virtual if using ListView/TreeView).
-3. Configure tsconfig.json and bundler path aliases so @m3-expressive/react resolves to ./src/m3/index.ts and @m3-expressive/react/styles.css resolves to ./src/m3/styles/index.css.
+3. Configure tsconfig.json and bundler path aliases so @/m3 resolves to ./src/m3/index.ts and @/m3/* resolves to ./src/m3/*.
 4. Wire ThemeProvider (2025 HCT seed + expressive motionScheme), SnackbarProvider, and themeInitScript() at the app root.
 5. Follow all Material 3 Expressive rules in the skill: use Expressive-only components (AppBar, Toolbar, ButtonGroup, NavigationRail, AppScaffold, LoadingIndicator, wavy Progress), --md-sys-color-* surface-container hierarchy, spatial vs. effects spring tokens, emphasized typography, and the 35 Material shapes with morphing.`
 
-const SETUP_REACT = `import '@m3-expressive/react/fonts.css' // Roboto Flex and Material Symbols, self-hosted
-import '@m3-expressive/react/styles.css' // tokens, colors and all component styles
-import { Button, SnackbarProvider, ThemeProvider } from '@m3-expressive/react'
+const SETUP_REACT = `import '@/m3/styles/fonts.css' // Roboto Flex and Material Symbols, self-hosted
+import '@/m3/styles/index.css' // tokens, colors and all component styles
+import { Button, SnackbarProvider, ThemeProvider } from '@/m3'
 
 export function App() {
   return (
@@ -73,9 +67,9 @@ export function App() {
 }`
 
 const SETUP_VUE = `<script setup>
-import '@m3-expressive/styles'
-import '@m3-expressive/styles/fonts.css'
-import { M3Button, useTheme } from '@m3-expressive/vue'
+import '@/m3/styles/index.css'
+import '@/m3/styles/fonts.css'
+import { M3Button, useTheme } from '@/m3'
 
 const { setSeed, setDark } = useTheme()
 </script>
@@ -84,9 +78,9 @@ const { setSeed, setDark } = useTheme()
   <M3Button variant="filled" icon="add">Create</M3Button>
 </template>`
 
-const SETUP_HTML = `<!-- In your HTML <head> or CSS -->
-<link rel="stylesheet" href="node_modules/@m3-expressive/styles/dist/fonts.css">
-<link rel="stylesheet" href="node_modules/@m3-expressive/styles/dist/styles.css">
+const SETUP_HTML = `<!-- Link the copied stylesheets in your HTML <head> -->
+<link rel="stylesheet" href="./src/styles/m3/fonts.css">
+<link rel="stylesheet" href="./src/styles/m3/index.css">
 
 <!-- Material 3 Expressive Component -->
 <button class="m3-button" data-variant="filled">
@@ -94,7 +88,7 @@ const SETUP_HTML = `<!-- In your HTML <head> or CSS -->
   <span class="m3-button__label">Create</span>
 </button>`
 
-const ROUTER = `import { type LinkComponentProps, LinkProvider } from '@m3-expressive/react'
+const ROUTER = `import { type LinkComponentProps, LinkProvider } from '@/m3'
 import { Link } from 'react-router'
 
 function RouterLink({ href, ref, ...rest }: LinkComponentProps) {
@@ -106,7 +100,7 @@ function RouterLink({ href, ref, ...rest }: LinkComponentProps) {
 </LinkProvider>`
 
 const VITE = `// vite.config.ts
-import { themeInitScript } from '@m3-expressive/react'
+import { themeInitScript } from './src/m3/theme/initScript'
 
 export default defineConfig({
   plugins: [
@@ -121,7 +115,7 @@ export default defineConfig({
 })`
 
 const NEXT = `// app/layout.tsx (a server component)
-import { themeInitScript } from '@m3-expressive/react'
+import { themeInitScript } from '@/m3'
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -145,7 +139,7 @@ const VITE_WARNINGS = `export default defineConfig({
   },
 })`
 
-const LOCALE = `import { M3LocaleProvider } from '@m3-expressive/react'
+const LOCALE = `import { M3LocaleProvider } from '@/m3'
 
 // UK formats: day/month/year, weeks start on Monday, 24-hour clock
 <M3LocaleProvider locale="en-GB" messages={{ rowsPerPage: 'Files per screen' }}>
@@ -168,8 +162,6 @@ export function StartPage() {
   const { framework } = useFramework()
   const copy = useCopy()
 
-  const installCode =
-    framework === 'vue' ? INSTALL_VUE : framework === 'html' ? INSTALL_HTML : INSTALL_REACT
   const setupCode =
     framework === 'vue' ? SETUP_VUE : framework === 'html' ? SETUP_HTML : SETUP_REACT
   const setupCaption =
@@ -178,25 +170,12 @@ export function StartPage() {
   return (
     <Page
       title="Get started"
-      description="Install the library, add its styles, and start building with Material 3 Expressive."
+      description="Copy the Material 3 Expressive component source files into your project, add the styles, and start building."
     >
       <div className="g-start">
         <Section
-          title="Install"
-          description={
-            framework === 'vue'
-              ? 'Vue 3.5+ is supported. The package includes full TypeScript types and pure CSS styles.'
-              : framework === 'html'
-                ? 'Standard CSS package with tokens and pre-bundled component styles.'
-                : 'React 19 and React DOM 19 are peer dependencies. The package includes its TypeScript types.'
-          }
-        >
-          <CodeBlock code={installCode} caption="Terminal" />
-        </Section>
-
-        <Section
           title="AI Agent Skill & Copy-Source Setup"
-          description="Prefer owning the component source code (shadcn-style) and having your AI coding agent (Claude Code, Cursor, Codex, Windsurf, Pi, or Cindy) configure and follow Material 3 Expressive automatically? Install the bundled m3-expressive skill."
+          description="Copy the full source tree or individual components directly into your project (shadcn-style) so you own every file. Install the bundled m3-expressive skill to let Claude Code, Cursor, Codex, Windsurf, Pi, or Cindy configure and follow Material 3 Expressive automatically."
         >
           <div className="g-row g-start__actions">
             <Button
@@ -232,9 +211,9 @@ export function StartPage() {
                   ? COPY_SOURCE_CSS
                   : COPY_SOURCE_REACT
             }
-            caption="2. Vendor Component Source (copy-m3.mjs)"
+            caption="2. Copy Component Source into Your Project (copy-m3.mjs)"
           />
-          {framework === 'react' && (
+          {framework !== 'html' && (
             <CodeBlock code={COPY_SOURCE_TSCONFIG} caption="3. Map Path Aliases in tsconfig.json" />
           )}
           <CodeBlock

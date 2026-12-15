@@ -1,20 +1,21 @@
-# @m3-expressive/vue
+# Material 3 Expressive for Vue 3
 
 Material 3 Expressive components, design tokens and dynamic color theming for Vue 3.
 
-## Installation
+## Copy Into Your Project
 
 ```bash
-npm install @m3-expressive/vue @m3-expressive/styles
+node .agents/skills/m3-expressive/scripts/copy-m3.mjs --target ./src/m3 --framework vue
+npm install @material/material-color-utilities @fontsource-variable/roboto-flex material-symbols
 ```
 
 ## Usage
 
 ```vue
 <script setup>
-import '@m3-expressive/styles'
-import '@m3-expressive/styles/fonts.css'
-import { Button, useTheme } from '@m3-expressive/vue'
+import '@/m3/styles/index.css'
+import '@/m3/styles/fonts.css'
+import { Button, useTheme } from '@/m3'
 
 const { setSeed, setDark } = useTheme()
 </script>
@@ -35,4 +36,4 @@ const { setSeed, setDark } = useTheme()
 - **Data**: `ListView` (virtualized list; standard, segmented; single and multiple selection)
 - **Directives & Primitives**: `Ripple`, `v-ripple` directive
 - **Composables**: `useTheme`
-- **Core Utilities**: Re-exports all dynamic color, shape, and spring utilities from `@m3-expressive/core`
+- **Core Utilities**: Re-exports all dynamic color, shape, and spring utilities from `./core`

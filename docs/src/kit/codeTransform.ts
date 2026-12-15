@@ -41,7 +41,7 @@ export function formatFrameworkCode(
   }
   if (framework === 'vue') {
     const scriptHeader = imports.length
-      ? `<script setup>\nimport { ${imports.join(', ')} } from '@m3-expressive/vue'\n</script>\n\n`
+      ? `<script setup>\nimport { ${imports.join(', ')} } from '@/m3'\n</script>\n\n`
       : ''
     return `${scriptHeader}${toVueTemplate(rawCode)}`
   }

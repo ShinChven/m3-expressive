@@ -1,11 +1,9 @@
 {
   "name": "@m3-expressive/styles",
+  "private": true,
   "version": "0.1.0",
   "description": "Material 3 Expressive design tokens, baseline colors, typography, motion springs and component CSS.",
   "type": "module",
-  "publishConfig": {
-    "access": "public"
-  },
   "exports": {
     ".": {
       "source": "./src/index.css",

@@ -54,7 +54,7 @@ export function IconsPage() {
   return (
     <Page
       title="Material Symbols Catalog"
-      description={`Complete set of all ${ALL_ICON_NAMES.length.toLocaleString()} Material Symbols icons included with @m3-expressive/react.`}
+      description={`Complete set of all ${ALL_ICON_NAMES.length.toLocaleString()} Material Symbols icons included with Material 3 Expressive.`}
     >
       <div className="icon-page">
         <div className="icon-doc__banner">

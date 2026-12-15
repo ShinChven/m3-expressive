@@ -1,11 +1,9 @@
 {
   "name": "@m3-expressive/vue",
+  "private": true,
   "version": "0.1.0",
   "description": "Material 3 Expressive components, design tokens and dynamic color theming for Vue 3.",
   "type": "module",
-  "publishConfig": {
-    "access": "public"
-  },
   "exports": {
     ".": {
       "source": "./src/index.ts",
