@@ -1,11 +1,9 @@
 {
   "name": "@m3-expressive/core",
+  "private": true,
   "version": "0.1.0",
   "description": "Framework-agnostic Material 3 Expressive dynamic color math, spring motion physics, shape morphing and theme utilities.",
   "type": "module",
-  "publishConfig": {
-    "access": "public"
-  },
   "exports": {
     ".": {
       "source": "./src/index.ts",

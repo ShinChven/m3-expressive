@@ -516,12 +516,8 @@ function main() {
       '   npm install @material/material-color-utilities @fontsource-variable/roboto-flex material-symbols',
     )
     console.log('\n2. Add path aliases in tsconfig.json / vite.config.ts:')
-    console.log(
-      `   "@m3-expressive/vue": "${relative(process.cwd(), join(targetDir, 'index.ts'))}"`,
-    )
-    console.log(
-      `   "@m3-expressive/styles": "${relative(process.cwd(), join(targetDir, 'styles/index.css'))}"`,
-    )
+    console.log(`   "@/m3": "${relative(process.cwd(), join(targetDir, 'index.ts'))}"`)
+    console.log(`   "@/m3/*": "${relative(process.cwd(), targetDir)}/*"`)
     return
   }
 
@@ -596,16 +592,14 @@ function main() {
   }
 
   const relTarget = `./${relative(process.cwd(), targetDir).replace(/\\/g, '/')}`
-  console.log('\n2. Add path aliases in tsconfig.json (so docs & component imports work directly):')
+  console.log('\n2. Add path aliases in tsconfig.json:')
   console.log(
     JSON.stringify(
       {
         compilerOptions: {
           paths: {
-            '@m3-expressive/react': [`${relTarget}/index.ts`],
-            '@m3-expressive/react/styles.css': [`${relTarget}/styles/index.css`],
-            '@m3-expressive/react/fonts.css': [`${relTarget}/styles/fonts.css`],
             '@/m3': [`${relTarget}/index.ts`],
+            '@/m3/*': [`${relTarget}/*`],
           },
         },
       },

@@ -15,7 +15,7 @@ This skill guides you through two workflows:
 
 ## Part 1: Copy-Source Setup Workflow
 
-Instead of depending on a pre-built opaque widget bundle, copy the Material 3 Expressive source tree (`https://github.com/ShinChven/m3-expressive`) into the target project (e.g., `src/m3/`) and map `@m3-expressive/react` (or `@/m3`) via TypeScript and bundler path aliases.
+Instead of depending on a pre-built opaque widget bundle, copy the Material 3 Expressive source tree (`https://github.com/ShinChven/m3-expressive`) into the target project (e.g., `src/m3/`) and map `@/m3` via TypeScript and bundler path aliases.
 
 ### Step 1: Copy Component Source & Stylesheets
 
@@ -49,17 +49,15 @@ npm install @material/material-color-utilities @fontsource-variable/roboto-flex 
 
 ### Step 3: Configure Path Aliases (`tsconfig.json` & Bundler)
 
-Alias `@m3-expressive/react` (or `@m3-expressive/vue`) to `./src/m3` so every component import and documentation snippet works unmodified against your local vendored source:
+Alias `@/m3` to `./src/m3` so every component import and stylesheet resolves directly against your local copied source:
 
 ```json
 {
   "compilerOptions": {
     "baseUrl": ".",
     "paths": {
-      "@m3-expressive/react": ["./src/m3/index.ts"],
-      "@m3-expressive/react/styles.css": ["./src/m3/styles/index.css"],
-      "@m3-expressive/react/fonts.css": ["./src/m3/styles/fonts.css"],
-      "@/m3": ["./src/m3/index.ts"]
+      "@/m3": ["./src/m3/index.ts"],
+      "@/m3/*": ["./src/m3/*"]
     }
   }
 }
@@ -71,12 +69,12 @@ For full **Vite**, **Next.js App Router (RSC)**, and **Vue 3** bundler configs, 
 
 1. **Import stylesheets once** at the application entry point:
    ```tsx
-   import '@m3-expressive/react/fonts.css'  // Self-hosted Roboto Flex + Material Symbols Outlined
-   import '@m3-expressive/react/styles.css' // 2025 baseline scheme, tokens, springs, component CSS
+   import '@/m3/styles/fonts.css' // Self-hosted Roboto Flex + Material Symbols Outlined
+   import '@/m3/styles/index.css' // 2025 baseline scheme, tokens, springs, component CSS
    ```
 2. **Wrap root application** in `ThemeProvider` and `SnackbarProvider` (plus `LinkProvider` when using React Router or Next.js `<Link>`):
    ```tsx
-   import { SnackbarProvider, ThemeProvider } from '@m3-expressive/react'
+   import { SnackbarProvider, ThemeProvider } from '@/m3'
 
    export function App() {
      return (

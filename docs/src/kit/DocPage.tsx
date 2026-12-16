@@ -122,12 +122,12 @@ export function DocPage({ doc }: { doc: LoadedDoc }) {
   const { framework } = useFramework()
   const importLine = useMemo(() => {
     if (framework === 'vue') {
-      return `import { ${doc.imports.join(', ')} } from '@m3-expressive/vue'`
+      return `import { ${doc.imports.join(', ')} } from '@/m3'`
     }
     if (framework === 'html') {
-      return "import '@m3-expressive/styles'"
+      return "import '@/m3/styles/index.css'"
     }
-    return `import { ${doc.imports.join(', ')} } from '@m3-expressive/react'`
+    return `import { ${doc.imports.join(', ')} } from '@/m3'`
   }, [doc.imports, framework])
   return (
     <article className="g-doc">

@@ -1,13 +1,15 @@
 # Migrating from `material-components`
 
-`@m3-expressive/react` follows Material 3 Expressive only. Everything the M3 spec marks as no longer recommended is gone, and the Expressive behavior is the default. Most components keep their API; the table lists every change.
+Material 3 Expressive follows the Expressive spec only. Everything the M3 spec marks as no longer recommended is gone, and the Expressive behavior is the default. Most components keep their API; the table lists every change.
 
-## Package
+## Imports (Copy-Source)
 
-| `material-components` | `@m3-expressive/react` |
+Copy the component source into `./src/m3` (using `copy-m3.mjs`) and alias `@/m3` to `./src/m3/index.ts` and `@/m3/*` to `./src/m3/*`:
+
+| `material-components` | Material 3 Expressive (Copy-Source) |
 |---|---|
-| `import … from 'material-components'` | `import … from '@m3-expressive/react'` |
-| `material-components/styles.css`, `/fonts.css` | Same subpaths under the new name |
+| `import … from 'material-components'` | `import … from '@/m3'` |
+| `material-components/styles.css`, `/fonts.css` | `@/m3/styles/index.css`, `@/m3/styles/fonts.css` |
 
 ## Theme
 

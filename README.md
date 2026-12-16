@@ -4,29 +4,54 @@ Material 3 Expressive components, design tokens, spring motion, and dynamic colo
 
 **Live Demo & Documentation:** [https://shinchven.github.io/m3-expressive/](https://shinchven.github.io/m3-expressive/)
 
-This repository is a monorepo providing packages for React, Vue, standalone CSS styles, and framework-agnostic core utilities. It follows Material 3 Expressive only: baseline variants, components, and tokens marked as *no longer recommended* by the M3 spec are eliminated rather than kept as legacy options. Coming from `material-components`? See [MIGRATION.md](./MIGRATION.md).
+This repository provides copy-source Material 3 Expressive components, standalone CSS styles, and framework-agnostic core utilities for React 19, Vue 3, and plain HTML/CSS. Instead of installing a pre-built npm package, you copy the component source code and design token stylesheets directly into your project (shadcn-style) so you own and customize every file. It follows Material 3 Expressive only: baseline variants, components, and tokens marked as *no longer recommended* by the M3 spec are eliminated rather than kept as legacy options. Coming from `material-components`? See [MIGRATION.md](./MIGRATION.md).
 
-## Packages
+## Source Modules
 
-| Package | Description | Version |
-|---|---|---|
-| [`@m3-expressive/react`](./packages/react) | Material 3 Expressive components, adaptive layouts, and hooks for React 19 | [![npm](https://img.shields.io/npm/v/@m3-expressive/react.svg)](https://www.npmjs.com/package/@m3-expressive/react) |
-| [`@m3-expressive/vue`](./packages/vue) | Material 3 Expressive components, composables, and directives for Vue 3.5+ | [![npm](https://img.shields.io/npm/v/@m3-expressive/vue.svg)](https://www.npmjs.com/package/@m3-expressive/vue) |
-| [`@m3-expressive/styles`](./packages/styles) | Framework-agnostic CSS design tokens, 2025 baseline scheme, typography, spring curves, and component styles | [![npm](https://img.shields.io/npm/v/@m3-expressive/styles.svg)](https://www.npmjs.com/package/@m3-expressive/styles) |
-| [`@m3-expressive/core`](./packages/core) | Framework-agnostic dynamic color math (HCT/MCU), spring motion physics, 35 Material shapes and morphing, theme SSR script | [![npm](https://img.shields.io/npm/v/@m3-expressive/core.svg)](https://www.npmjs.com/package/@m3-expressive/core) |
+| Directory | Description |
+|---|---|
+| [`src/`](./src) | Material 3 Expressive components, adaptive layouts, and hooks for React 19 |
+| [`packages/vue/src/`](./packages/vue/src) | Material 3 Expressive components, composables, and directives for Vue 3.5+ |
+| [`packages/styles/src/`](./packages/styles/src) | Framework-agnostic CSS design tokens, 2025 baseline scheme, typography, spring curves, and component styles |
+| [`packages/core/src/`](./packages/core/src) | Framework-agnostic dynamic color math (HCT/MCU), spring motion physics, 35 Material shapes and morphing, theme SSR script |
 
-## Quick Start
+## Quick Start (Copy Components to Your Project)
+
+Copy the full source tree or cherry-pick individual components into your project with the zero-dependency [`copy-m3.mjs`](./.agents/skills/m3-expressive/scripts/copy-m3.mjs) script (it resolves all transitive TypeScript and CSS dependencies automatically).
 
 ### React 19
 
 ```bash
-npm install @m3-expressive/react
+# Copy the full React 19 + CSS source tree into ./src/m3
+node .agents/skills/m3-expressive/scripts/copy-m3.mjs --target ./src/m3
+
+# Or cherry-pick specific components + their transitive TS & CSS dependencies
+node .agents/skills/m3-expressive/scripts/copy-m3.mjs --target ./src/m3 \
+  --components Button,Card,Dialog,AppBar,AppScaffold
+
+# Install minimal runtime dependencies
+npm install @material/material-color-utilities @tanstack/react-virtual \
+  @fontsource-variable/roboto-flex material-symbols
+```
+
+Map `@/m3` in `tsconfig.json` (and your bundler) to `./src/m3`:
+
+```json
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/m3": ["./src/m3/index.ts"],
+      "@/m3/*": ["./src/m3/*"]
+    }
+  }
+}
 ```
 
 ```tsx
-import '@m3-expressive/react/fonts.css' // Roboto Flex + Material Symbols, self-hosted
-import '@m3-expressive/react/styles.css' // tokens, colors, and component styles
-import { Button, SnackbarProvider, ThemeProvider } from '@m3-expressive/react'
+import '@/m3/styles/fonts.css' // Roboto Flex + Material Symbols, self-hosted
+import '@/m3/styles/index.css' // tokens, colors, and component styles
+import { Button, SnackbarProvider, ThemeProvider } from '@/m3'
 
 export function App() {
   return (
@@ -42,14 +67,18 @@ export function App() {
 ### Vue 3
 
 ```bash
-npm install @m3-expressive/vue @m3-expressive/styles
+# Copy Vue 3.5+ SFCs + Core + CSS tokens into ./src/m3
+node .agents/skills/m3-expressive/scripts/copy-m3.mjs --target ./src/m3 --framework vue
+
+# Install minimal runtime dependencies
+npm install @material/material-color-utilities @fontsource-variable/roboto-flex material-symbols
 ```
 
 ```vue
 <script setup>
-import '@m3-expressive/styles'
-import '@m3-expressive/styles/fonts.css'
-import { Button, useTheme } from '@m3-expressive/vue'
+import '@/m3/styles/index.css'
+import '@/m3/styles/fonts.css'
+import { Button, useTheme } from '@/m3'
 
 const { setSeed, setDark, toggleDark } = useTheme()
 </script>
@@ -64,12 +93,16 @@ const { setSeed, setDark, toggleDark } = useTheme()
 ### Plain HTML & CSS
 
 ```bash
-npm install @m3-expressive/styles
+# Copy standalone CSS tokens and component stylesheets into ./src/styles/m3
+node .agents/skills/m3-expressive/scripts/copy-m3.mjs --target ./src/styles/m3 --framework css
+
+# Install self-hosted Roboto Flex & Material Symbols fonts (or load via Google Fonts)
+npm install @fontsource-variable/roboto-flex material-symbols
 ```
 
 ```html
-<link rel="stylesheet" href="node_modules/@m3-expressive/styles/dist/fonts.css">
-<link rel="stylesheet" href="node_modules/@m3-expressive/styles/dist/styles.css">
+<link rel="stylesheet" href="./src/styles/m3/fonts.css">
+<link rel="stylesheet" href="./src/styles/m3/index.css">
 
 <button class="m3-button" data-variant="filled">
   <span class="m3-button__icon"><span class="m3-icon">add</span></span>
@@ -79,7 +112,7 @@ npm install @m3-expressive/styles
 
 ## AI Agent Skill & Copy-Source Setup
 
-Prefer owning the component source code directly in your repository (shadcn-style) and guiding your AI coding agent (**Claude Code, Cursor, Codex, Windsurf, Pi, or Cindy**) to strictly follow Material 3 Expressive specifications? Use the bundled [`m3-expressive`](./.agents/skills/m3-expressive/SKILL.md) skill.
+Guide your AI coding agent (**Claude Code, Cursor, Codex, Windsurf, Pi, or Cindy**) to copy components into your repository and strictly follow Material 3 Expressive specifications using the bundled [`m3-expressive`](./.agents/skills/m3-expressive/SKILL.md) skill.
 
 ### 1. Install the Agent Skill
 
@@ -92,50 +125,22 @@ git clone --depth 1 https://github.com/ShinChven/m3-expressive.git /tmp/m3-expre
   mkdir -p .agents/skills && cp -R /tmp/m3-expressive/.agents/skills/m3-expressive .agents/skills/
 ```
 
-### 2. Vendor Component Source (`copy-m3.mjs`)
-
-The skill includes a zero-dependency dependency-resolver CLI ([`.agents/skills/m3-expressive/scripts/copy-m3.mjs`](./.agents/skills/m3-expressive/scripts/copy-m3.mjs)) that copies either the full source tree or a selective subset of components (with all transitive TypeScript and CSS dependencies resolved automatically):
+### 2. Inspect Available Modules
 
 ```bash
-# Copy the full React 19 + CSS source tree into ./src/m3
-node .agents/skills/m3-expressive/scripts/copy-m3.mjs --target ./src/m3
-
-# Or cherry-pick specific components + their transitive TS & CSS dependencies
-node .agents/skills/m3-expressive/scripts/copy-m3.mjs --target ./src/m3 \
-  --components Button,Card,Dialog,AppBar,AppScaffold
-
-# Or copy Vue 3.5+ SFCs + Core + CSS tokens
-node .agents/skills/m3-expressive/scripts/copy-m3.mjs --target ./src/m3 --framework vue
-
 # List all available modules and their dependencies
 node .agents/skills/m3-expressive/scripts/copy-m3.mjs --list
 ```
 
-Then map `@m3-expressive/react` to `./src/m3/index.ts` in `tsconfig.json` (and your bundler) so every component import and documentation snippet resolves directly to your vendored source:
-
-```json
-{
-  "compilerOptions": {
-    "baseUrl": ".",
-    "paths": {
-      "@m3-expressive/react": ["./src/m3/index.ts"],
-      "@m3-expressive/react/styles.css": ["./src/m3/styles/index.css"],
-      "@m3-expressive/react/fonts.css": ["./src/m3/styles/fonts.css"],
-      "@/m3": ["./src/m3/index.ts"]
-    }
-  }
-}
-```
-
 ### 3. Ready-to-Use Agent Bootstrap Prompt
 
-Paste this prompt into Claude Code, Cursor, Codex, or Pi to set up Material 3 Expressive via source copy and enforce M3 Expressive design rules:
+Paste this prompt into Claude Code, Cursor, Codex, or Pi to set up Material 3 Expressive by copying component source code and enforcing M3 Expressive design rules:
 
 ```text
 Use the m3-expressive skill from https://github.com/ShinChven/m3-expressive (.agents/skills/m3-expressive/SKILL.md) to configure Material 3 Expressive in this project by copying the component source code:
-1. Clone https://github.com/ShinChven/m3-expressive (if not already present), copy .agents/skills/m3-expressive into ./.agents/skills/m3-expressive, and run `node .agents/skills/m3-expressive/scripts/copy-m3.mjs --target ./src/m3` to vendor the component source and CSS tokens.
+1. Clone https://github.com/ShinChven/m3-expressive (if not already present), copy .agents/skills/m3-expressive into ./.agents/skills/m3-expressive, and run `node .agents/skills/m3-expressive/scripts/copy-m3.mjs --target ./src/m3` to copy the component source and CSS tokens into ./src/m3.
 2. Install the required runtime packages (@material/material-color-utilities, @fontsource-variable/roboto-flex, material-symbols, and @tanstack/react-virtual if using ListView/TreeView).
-3. Configure tsconfig.json and bundler path aliases so @m3-expressive/react resolves to ./src/m3/index.ts and @m3-expressive/react/styles.css resolves to ./src/m3/styles/index.css.
+3. Configure tsconfig.json and bundler path aliases so @/m3 resolves to ./src/m3/index.ts and @/m3/* resolves to ./src/m3/*.
 4. Wire ThemeProvider (2025 HCT seed + expressive motionScheme), SnackbarProvider, and themeInitScript() at the app root.
 5. Follow all Material 3 Expressive rules in the skill: use Expressive-only components (AppBar, Toolbar, ButtonGroup, NavigationRail, AppScaffold, LoadingIndicator, wavy Progress), --md-sys-color-* surface-container hierarchy, spatial vs. effects spring tokens, emphasized typography, and the 35 Material shapes with morphing.
 ```
@@ -157,7 +162,7 @@ Use the m3-expressive skill from https://github.com/ShinChven/m3-expressive (.ag
 
 ## Component Matrix
 
-| M3 Group | React (`@m3-expressive/react`) | Vue (`@m3-expressive/vue`) |
+| M3 Group | React (`src/`) | Vue (`packages/vue/src/`) |
 |---|---|---|
 | **Actions** | `Button` (filled, tonal, elevated, outlined, text; sizes XS–XL; round/square; morph; toggle; loading; emphasized label), `IconButton` (standard, filled, tonal, outlined; sizes; toggle), `ButtonGroup` (standard, connected), `SplitButton`, `Fab` (regular, medium, large; tonal, high-emphasis; extended, collapsible), `FabMenu` / `FabMenuItem`, `Toolbar` (docked, floating) | `Button`, `IconButton`, `ButtonGroup`, `SplitButton`, `Fab` |
 | **Communication** | `LoadingIndicator` (contained, determinate, custom shapes), `LinearProgress` / `CircularProgress` (flat, wavy; determinate, indeterminate; track gap, stop indicator), `Badge`, `SnackbarProvider` / `useSnackbar`, `Tooltip`, `RichTooltip` | `Badge`, `Icon`, `LoadingIndicator`, `LinearProgress`, `CircularProgress` |
@@ -180,7 +185,7 @@ Use the m3-expressive skill from https://github.com/ShinChven/m3-expressive (.ag
 
 - All components support server-side rendering without hydration mismatches.
 - Client-dependent modules (hooks, context, portals, event handlers) carry `'use client'` directives for React Server Components frameworks (Next.js, Remix, etc.).
-- Framework-agnostic utilities from `@m3-expressive/core` (`themeInitScript()`, color math, spring solvers, shape paths) execute anywhere, including server and edge runtimes.
+- Framework-agnostic core utilities (`themeInitScript()`, color math, spring solvers, shape paths) execute anywhere, including server and edge runtimes.
 - Pass `themeInitScript()` to an inline `<script>` in `<head>` so the stored theme applies before the initial paint, eliminating flash of unstyled theme (FOUC).
 
 ## Development Scripts
@@ -188,7 +193,7 @@ Use the m3-expressive skill from https://github.com/ShinChven/m3-expressive (.ag
 ```bash
 npm install        # Install monorepo dependencies
 npm run dev        # Launch interactive docs & playground (localhost:5173)
-npm run build      # Build all packages (@m3-expressive/styles, core, vue, react)
+npm run build      # Build all internal workspace modules (styles, core, vue, react)
 npm run test:all   # Run all Vitest test suites (library and docs)
 npm run typecheck  # Run TypeScript compiler checks across root and docs
 npm run lint       # Run Biome linter and format check

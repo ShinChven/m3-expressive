@@ -41,16 +41,14 @@ When copying source code into a project, only **3 to 4 npm packages** are ever r
    ```
 
 2. **`tsconfig.json` (or `tsconfig.app.json`)**:
-   Map `@m3-expressive/react` to `./src/m3` so all component imports and documentation examples work without rewriting import specifiers:
+   Map `@/m3` to `./src/m3` so all component imports and stylesheets resolve cleanly against your copied source:
    ```json
    {
      "compilerOptions": {
        "baseUrl": ".",
        "paths": {
-         "@m3-expressive/react": ["./src/m3/index.ts"],
-         "@m3-expressive/react/styles.css": ["./src/m3/styles/index.css"],
-         "@m3-expressive/react/fonts.css": ["./src/m3/styles/fonts.css"],
-         "@/m3": ["./src/m3/index.ts"]
+         "@/m3": ["./src/m3/index.ts"],
+         "@/m3/*": ["./src/m3/*"]
        }
      }
    }
@@ -76,20 +74,8 @@ When copying source code into a project, only **3 to 4 npm packages** are ever r
      resolve: {
        alias: [
          {
-           find: '@m3-expressive/react/fonts.css',
-           replacement: fileURLToPath(new URL('./src/m3/styles/fonts.css', import.meta.url)),
-         },
-         {
-           find: '@m3-expressive/react/styles.css',
-           replacement: fileURLToPath(new URL('./src/m3/styles/index.css', import.meta.url)),
-         },
-         {
-           find: '@m3-expressive/react',
-           replacement: fileURLToPath(new URL('./src/m3/index.ts', import.meta.url)),
-         },
-         {
            find: '@/m3',
-           replacement: fileURLToPath(new URL('./src/m3/index.ts', import.meta.url)),
+           replacement: fileURLToPath(new URL('./src/m3', import.meta.url)),
          },
        ],
      },
@@ -98,9 +84,9 @@ When copying source code into a project, only **3 to 4 npm packages** are ever r
 
 4. **Root Entry (`src/main.tsx` or `src/App.tsx`)**:
    ```tsx
-   import '@m3-expressive/react/fonts.css'
-   import '@m3-expressive/react/styles.css'
-   import { SnackbarProvider, ThemeProvider } from '@m3-expressive/react'
+   import '@/m3/styles/fonts.css'
+   import '@/m3/styles/index.css'
+   import { SnackbarProvider, ThemeProvider } from '@/m3'
 
    export function App() {
      return (
@@ -124,9 +110,7 @@ All interactive modules in `src/m3/` already include `'use client'` at the top o
    {
      "compilerOptions": {
        "paths": {
-         "@m3-expressive/react": ["./src/m3/index.ts"],
-         "@m3-expressive/react/styles.css": ["./src/m3/styles/index.css"],
-         "@m3-expressive/react/fonts.css": ["./src/m3/styles/fonts.css"],
+         "@/m3": ["./src/m3/index.ts"],
          "@/*": ["./src/*"]
        }
      }
@@ -135,9 +119,9 @@ All interactive modules in `src/m3/` already include `'use client'` at the top o
 
 2. **`src/app/layout.tsx` (Server Component)**:
    ```tsx
-   import '@m3-expressive/react/fonts.css'
-   import '@m3-expressive/react/styles.css'
-   import { SnackbarProvider, ThemeProvider, themeInitScript } from '@m3-expressive/react'
+   import '@/m3/styles/fonts.css'
+   import '@/m3/styles/index.css'
+   import { SnackbarProvider, ThemeProvider, themeInitScript } from '@/m3'
 
    export default function RootLayout({ children }: { children: React.ReactNode }) {
      return (
@@ -159,7 +143,7 @@ All interactive modules in `src/m3/` already include `'use client'` at the top o
    Wire Next.js `Link` (or React Router `Link`) once inside a client provider so every M3 component with `href` (`Button`, `CardActionArea`, `ListItem`, `NavigationBar`, `NavigationRail`, `Chip`, `MenuItem`, `Tab`) uses client-side routing:
    ```tsx
    'use client'
-   import { type LinkComponentProps, LinkProvider } from '@m3-expressive/react'
+   import { type LinkComponentProps, LinkProvider } from '@/m3'
    import NextLink from 'next/link'
 
    function AppLink({ href, ref, ...rest }: LinkComponentProps) {
@@ -180,15 +164,13 @@ All interactive modules in `src/m3/` already include `'use client'` at the top o
    node .agents/skills/m3-expressive/scripts/copy-m3.mjs --target ./src/m3 --framework vue
    npm install @material/material-color-utilities @fontsource-variable/roboto-flex material-symbols
    ```
-   *(Note: `copy-m3.mjs --framework vue` automatically rewrites internal `@m3-expressive/core` imports in `.vue` and `.ts` files to relative `./core/index` imports.)*
+   *(Note: `copy-m3.mjs --framework vue` automatically rewrites internal core imports in `.vue` and `.ts` files to relative `./core/index` imports.)*
 
 2. **Alias in `vite.config.ts`**:
    ```ts
    resolve: {
      alias: {
-       '@m3-expressive/vue': fileURLToPath(new URL('./src/m3/index.ts', import.meta.url)),
-       '@m3-expressive/styles/fonts.css': fileURLToPath(new URL('./src/m3/styles/fonts.css', import.meta.url)),
-       '@m3-expressive/styles': fileURLToPath(new URL('./src/m3/styles/index.css', import.meta.url)),
+       '@/m3': fileURLToPath(new URL('./src/m3', import.meta.url)),
      },
    }
    ```

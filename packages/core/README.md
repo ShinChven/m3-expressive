@@ -1,11 +1,13 @@
-# @m3-expressive/core
+# Material 3 Expressive Core
 
 Framework-agnostic Material 3 Expressive dynamic color calculations, spring motion physics, shape morphing, and DOM theme utilities.
 
-## Installation
+## Copy Into Your Project
+
+Copy `packages/core/src/` directly into your project (or run `copy-m3.mjs` for React/Vue setups) and install the color utility dependency:
 
 ```bash
-npm install @m3-expressive/core
+npm install @material/material-color-utilities
 ```
 
 ## Features

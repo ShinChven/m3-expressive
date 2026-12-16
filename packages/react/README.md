@@ -1,21 +1,24 @@
-# Material 3 Expressive for React (`@m3-expressive/react`)
+# Material 3 Expressive for React
 
 Material 3 Expressive components, adaptive layouts, and dynamic color theming for React 19. Plain CSS on M3 design tokens, spring motion, the Material shape library with shape morphing, full TypeScript types, server rendering, and React Server Components support.
 
 **Live Demo & Documentation:** [https://shinchven.github.io/m3-expressive/](https://shinchven.github.io/m3-expressive/)
 
-This package follows Material 3 Expressive only: variants, components, and tokens that the spec marks as no longer recommended are removed rather than kept as legacy options. Coming from `material-components`? See [MIGRATION.md](../../MIGRATION.md).
+These components follow Material 3 Expressive only: variants, components, and tokens that the spec marks as no longer recommended are removed rather than kept as legacy options. Coming from `material-components`? See [MIGRATION.md](../../MIGRATION.md).
+
+## Copy Into Your Project
 
 ```bash
-npm install @m3-expressive/react
+node .agents/skills/m3-expressive/scripts/copy-m3.mjs --target ./src/m3
+npm install @material/material-color-utilities @tanstack/react-virtual @fontsource-variable/roboto-flex material-symbols
 ```
 
 ## Usage
 
 ```tsx
-import '@m3-expressive/react/fonts.css' // Roboto Flex + Material Symbols, self-hosted
-import '@m3-expressive/react/styles.css' // tokens, colors, and component styles
-import { Button, SnackbarProvider, ThemeProvider } from '@m3-expressive/react'
+import '@/m3/styles/fonts.css' // Roboto Flex + Material Symbols, self-hosted
+import '@/m3/styles/index.css' // tokens, colors, and component styles
+import { Button, SnackbarProvider, ThemeProvider } from '@/m3'
 
 export function App() {
   return (
